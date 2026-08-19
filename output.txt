@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickFix Mobile & Care - Professional Mobile Repair Service</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3730a3',
+                        secondary: '#047857',
+                        accent: '#f59e0b'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .hero-bg {
+            background: linear-gradient(rgba(55, 48, 163, 0.8), rgba(4, 120, 87, 0.8)), url('https://images.unsplash.com/photo-1607472586893-edb69cfde399?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        .accessory-card:hover {
+            transform: scale(1.03);
+        }
+        .form-input:focus {
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.3);
+        }
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 99;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-md fixed w-full z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <h1 class="text-2xl font-bold text-primary"><i class="fas fa-mobile-alt mr-2"></i>QuickFix Mobile</h1>
+            </div>
+            <nav class="hidden md:flex space-x-6">
+                <a href="#home" class="text-gray-700 hover:text-primary font-medium">Home</a>
+                <a href="#services" class="text-gray-700 hover:text-primary font-medium">Services</a>
+                <a href="#courier" class="text-gray-700 hover:text-primary font-medium">Courier Repair</a>
+                <a href="#estimator" class="text-gray-700 hover:text-primary font-medium">Cost Estimator</a>
+                <a href="#accessories" class="text-gray-700 hover:text-primary font-medium">Accessories</a>
+                <a href="#contact" class="text-gray-700 hover:text-primary font-medium">Contact</a>
+            </nav>
+            <a href="tel:+919876543210" class="bg-accent hover:bg-amber-600 text-white px-4 py-2 rounded-full font-semibold hidden sm:block">
+                <i class="fas fa-phone-alt mr-2"></i>Call Now
+            </a>
+            <button id="menu-toggle" class="md:hidden text-gray-700">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white py-4 px-4">
+            <div class="flex flex-col space-y-3">
+                <a href="#home" class="text-gray-700 hover:text-primary font-medium py-2">Home</a>
+                <a href="#services" class="text-gray-700 hover:text-primary font-medium py-2">Services</a>
+                <a href="#courier" class="text-gray-700 hover:text-primary font-medium py-2">Courier Repair</a>
+                <a href="#estimator" class="text-gray-700 hover:text-primary font-medium py-2">Cost Estimator</a>
+                <a href="#accessories" class="text-gray-700 hover:text-primary font-medium py-2">Accessories</a>
+                <a href="#contact" class="text-gray-700 hover:text-primary font-medium py-2">Contact</a>
+                <a href="tel:+919876543210" class="bg-accent hover:bg-amber-600 text-white px-4 py-2 rounded-full font-semibold inline-block w-max mt-2">
+                    <i class="fas fa-phone-alt mr-2"></i>Call Now
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-24 pb-16 hero-bg text-white">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0">
+                <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-4">Fast & Reliable Mobile Repairing & Courier Service</h1>
+                <p class="text-xl mb-6">Screen, Battery & Board Repairs | Drop in Shop or Send via Courier</p>
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                    <a href="#contact" class="bg-accent hover:bg-amber-600 text-white px-6 py-3 rounded-lg font-semibold text-center">
+                        <i class="fas fa-tools mr-2"></i>Book a Repair
+                    </a>
+                    <a href="#estimator" class="bg-secondary hover:bg-emerald-700 text-white px-6 py-3 rounded-lg font-semibold text-center">
+                        <i class="fas fa-calculator mr-2"></i>Estimate Cost
+                    </a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <img src="https://images.unsplash.com/photo-1607472586893-edb69cfde399?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Mobile Repair" class="rounded-xl shadow-2xl w-full max-w-md">
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-4">Our Services</h2>
+            <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">Professional mobile repair services with original spare parts and warranty</p>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="service-card bg-white rounded-xl shadow-lg p-6 transition-all duration-300">
+                    <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-display text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Display & Touch Repair</h3>
+                    <p class="text-gray-600">OLED, LCD, LED, and Touch screen repairs for all brands</p>
+                </div>
+                
+                <div class="service-card bg-white rounded-xl shadow-lg p-6 transition-all duration-300">
+                    <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-battery-full text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Battery & Charging Port</h3>
+                    <p class="text-gray-600">High-quality batteries and charging port replacements</p>
+                </div>
+                
+                <div class="service-card bg-white rounded-xl shadow-lg p-6 transition-all duration-300">
+                    <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-microchip text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Motherboard & IC Repair</h3>
+                    <p class="text-gray-600">Complex board repairs and IC replacements</p>
+                </div>
+                
+                <div class="service-card bg-white rounded-xl shadow-lg p-6 transition-all duration-300">
+                    <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-tint text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Water Damage Recovery</h3>
+                    <p class="text-gray-600">Emergency water damage treatment and cleaning</p>
+                </div>
+                
+                <div class="service-card bg-white rounded-xl shadow-lg p-6 transition-all duration-300">
+                    <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-code text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Software Flashing</h3>
+                    <p class="text-gray-600">OS updates, factory reset, unlocking, and optimization</p>
+                </div>
+                
+                <div class="service-card bg-white rounded-xl shadow-lg p-6 transition-all duration-300">
+                    <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-headset text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Unlocking Services</h3>
+                    <p class="text-gray-600">Network unlocking and FRP bypass for all devices</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courier Repair Service -->
+    <section id="courier" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-4">Courier Repair Service</h2>
+            <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">Send your device to us for repair from anywhere in India</p>
+            
+            <div class="bg-gray-50 rounded-xl shadow-lg p-8 max-w-4xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-file-alt text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Step 1: Fill Form</h3>
+                        <p class="text-gray-600">Complete our repair form with device details</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-shipping-fast text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Step 2: Ship Device</h3>
+                        <p class="text-gray-600">Pack your device safely and send via courier</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-truck text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Step 3: Get It Back</h3>
+                        <p class="text-gray-600">We'll repair and ship it back to your address</p>
+                    </div>
+                </div>
+                
+                <div class="mt-8 text-center">
+                    <button class="bg-primary hover:bg-indigo-700 text-white px-6 py-3 rounded-lg font-semibold">
+                        <i class="fas fa-shipping-fast mr-2"></i>Book Courier Repair
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Repair Cost Estimator -->
+    <section id="estimator" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-4">Repair Cost Estimator</h2>
+            <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">Get an instant estimate for your repair needs</p>
+            
+            <div class="max-w-2xl mx-auto bg-white rounded-xl shadow-lg p-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">Select Brand</label>
+                        <select id="brand-select" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                            <option value="">Choose Brand</option>
+                            <option value="apple">Apple</option>
+                            <option value="samsung">Samsung</option>
+                            <option value="xiaomi">Xiaomi</option>
+                            <option value="realme">Realme</option>
+                            <option value="oneplus">OnePlus</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">Select Model</label>
+                        <select id="model-select" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                            <option value="">Choose Model</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">Select Issue</label>
+                        <select id="issue-select" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                            <option value="">Choose Issue</option>
+                            <option value="display">Display Replacement</option>
+                            <option value="battery">Battery Replacement</option>
+                            <option value="charging">Charging Port</option>
+                            <option value="water">Water Damage</option>
+                            <option value="software">Software Issues</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="text-center mb-6">
+                    <div id="price-result" class="text-2xl font-bold text-primary min-h-[40px]">
+                        Select options to see estimate
+                    </div>
+                </div>
+                
+                <div class="text-center">
+                    <a href="https://wa.me/919876543210" target="_blank" class="inline-flex items-center bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg font-semibold">
+                        <i class="fab fa-whatsapp mr-2"></i> WhatsApp Inquiry
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Accessories Section -->
+    <section id="accessories" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-4">Mobile Accessories</h2>
+            <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">Quality accessories at competitive prices</p>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+                <div class="accessory-card bg-gray-50 rounded-xl overflow-hidden shadow-md transition-all duration-300">
+                    <img src="https://images.unsplash.com/photo-1600086827875-a1b0e99e8bc0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Tempered Glass" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <span class="bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-0.5 rounded">In Stock</span>
+                        <h3 class="font-semibold mt-2">Tempered Glass</h3>
+                        <p class="text-gray-600 text-sm">Full Coverage, 9H Hardness</p>
+                        <div class="mt-2 flex justify-between items-center">
+                            <span class="font-bold text-primary">₹199</span>
+                            <button class="bg-primary hover:bg-indigo-700 text-white px-3 py-1 rounded text-sm">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accessory-card bg-gray-50 rounded-xl overflow-hidden shadow-md transition-all duration-300">
+                    <img src="https://images.unsplash.com/photo-1601439678987-1e4f1d9baf72?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Back Cover" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <span class="bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-0.5 rounded">In Stock</span>
+                        <h3 class="font-semibold mt-2">Back Cover</h3>
+                        <p class="text-gray-600 text-sm">Premium Protective Case</p>
+                        <div class="mt-2 flex justify-between items-center">
+                            <span class="font-bold text-primary">₹299</span>
+                            <button class="bg-primary hover:bg-indigo-700 text-white px-3 py-1 rounded text-sm">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accessory-card bg-gray-50 rounded-xl overflow-hidden shadow-md transition-all duration-300">
+                    <img src="https://images.unsplash.com/photo-1605236453806-6ff36851218e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Fast Charger" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <span class="bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-0.5 rounded">In Stock</span>
+                        <h3 class="font-semibold mt-2">Fast Charger</h3>
+                        <p class="text-gray-600 text-sm">18W Turbo Charging</p>
+                        <div class="mt-2 flex justify-between items-center">
+                            <span class="font-bold text-primary">₹699</span>
+                            <button class="bg-primary hover:bg-indigo-700 text-white px-3 py-1 rounded text-sm">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accessory-card bg-gray-50 rounded-xl overflow-hidden shadow-md transition-all duration-300">
+                    <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Type-C Cable" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <span class="bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-0.5 rounded">In Stock</span>
+                        <h3 class="font-semibold mt-2">Type-C Cable</h3>
+                        <p class="text-gray-600 text-sm">2 Meter Braided Cable</p>
+                        <div class="mt-2 flex justify-between items-center">
+                            <span class="font-bold text-primary">₹249</span>
+                            <button class="bg-primary hover:bg-indigo-700 text-white px-3 py-1 rounded text-sm">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accessory-card bg-gray-50 rounded-xl overflow-hidden shadow-md transition-all duration-300">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Earphones" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <span class="bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-0.5 rounded">In Stock</span>
+                        <h3 class="font-semibold mt-2">Wireless Earphones</h3>
+                        <p class="text-gray-600 text-sm">Bluetooth 5.0, Noise Cancelling</p>
+                        <div class="mt-2 flex justify-between items-center">
+                            <span class="font-bold text-primary">₹499</span>
+                            <button class="bg-primary hover:bg-indigo-700 text-white px-3 py-1 rounded text-sm">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-4">Why Choose QuickFix?</h2>
+            <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">We provide the best mobile repair service in town</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-shield-alt text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Original Parts</h3>
+                    <p class="text-gray-600">We use only genuine parts for lasting repairs</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-calendar-check text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">90-Day Warranty</h3>
+                    <p class="text-gray-600">All repairs come with comprehensive warranty</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-bolt text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Fast Turnaround</h3>
+                    <p class="text-gray-600">Most repairs completed within 24 hours</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-shipping-fast text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Courier Service</h3>
+                    <p class="text-gray-600">Available across India for remote customers</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Appointment Section -->
+    <section id="contact" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-4">Contact & Book Appointment</h2>
+            <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">Visit our store or book an appointment online</p>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <div class="bg-gray-50 rounded-xl shadow-lg p-6 mb-8">
+                        <h3 class="text-xl font-semibold mb-4 flex items-center">
+                            <i class="fas fa-map-marker-alt text-primary mr-2"></i> Our Location
+                        </h3>
+                        <p class="text-gray-700 mb-2"><strong>Address:</strong> 123 Tech Street, Mobile City, Mumbai - 400001</p>
+                        <p class="text-gray-700 mb-2"><strong>Hours:</strong> 10 AM - 9 PM, Open Everyday</p>
+                        <p class="text-gray-700 mb-4"><strong>Phone:</strong> <a href="tel:+919876543210" class="text-primary hover:underline">+91 98765 43210</a></p>
+                        
+                        <div class="mb-4">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.184133400409!2d-73.98757498459365!3d40.75802887932693!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25855c6480299%3A0x55194ec5a1ae072e!2sTimes%20Square!5e0!3m2!1sen!2sus!4v1620000000000!5m2!1sen!2sus" width="100%" height="250" style="border:0; border-radius:8px;" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                        
+                        <a href="https://wa.me/919876543210" target="_blank" class="inline-flex items-center bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg">
+                            <i class="fab fa-whatsapp mr-2"></i> Chat on WhatsApp
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="bg-gray-50 rounded-xl shadow-lg p-6">
+                        <h3 class="text-xl font-semibold mb-4">Book an Appointment</h3>
+                        <form id="appointment-form">
+                            <div class="mb-4">
+                                <label class="block text-gray-700 font-medium mb-2">Full Name</label>
+                                <input type="text" class="form-input w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Enter your name" required>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="block text-gray-700 font-medium mb-2">Phone Number</label>
+                                <input type="tel" class="form-input w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Enter phone number" required>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">Device Model</label>
+                                    <input type="text" class="form-input w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" placeholder="e.g., iPhone 13" required>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">Issue Type</label>
+                                    <select class="form-input w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                                        <option>Select issue</option>
+                                        <option>Display Problem</option>
+                                        <option>Battery Issue</option>
+                                        <option>Charging Problem</option>
+                                        <option>Water Damage</option>
+                                        <option>Software Issue</option>
+                                        <option>Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="block text-gray-700 font-medium mb-2">Preferred Date & Time</label>
+                                <input type="datetime-local" class="form-input w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" required>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="block text-gray-700 font-medium mb-2">Message (Optional)</label>
+                                <textarea class="form-input w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" rows="3" placeholder="Additional details about your issue"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-primary hover:bg-indigo-700 text-white py-3 rounded-lg font-semibold">
+                                Book Appointment
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4"><i class="fas fa-mobile-alt mr-2"></i>QuickFix Mobile</h3>
+                    <p class="text-gray-400 mb-4">Your trusted partner for mobile repairs and accessories in Mumbai.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-white">Services</a></li>
+                        <li><a href="#courier" class="text-gray-400 hover:text-white">Courier Repair</a></li>
+                        <li><a href="#estimator" class="text-gray-400 hover:text-white">Cost Estimator</a></li>
+                        <li><a href="#accessories" class="text-gray-400 hover:text-white">Accessories</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Display & Touch Repair</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Battery Replacement</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Charging Port Repair</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Water Damage Recovery</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Software Services</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-2"></i>
+                            <span>123 Tech Street, Mobile City, Mumbai - 400001</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt mr-2"></i>
+                            <span>+91 98765 43210</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-2"></i>
+                            <span>info@quickfixmobile.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-clock mr-2"></i>
+                            <span>10 AM - 9 PM, Daily</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 QuickFix Mobile & Care. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/919876543210" target="_blank" class="bg-green-500 hover:bg-green-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg transition-all duration-300">
+            <i class="fab fa-whatsapp text-2xl"></i>
+        </a>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Repair cost estimator functionality
+        const brandSelect = document.getElementById('brand-select');
+        const modelSelect = document.getElementById('model-select');
+        const issueSelect = document.getElementById('issue-select');
+        const priceResult = document.getElementById('price-result');
+
+        // Models data
+        const modelsData = {
+            apple: ['iPhone 14', 'iPhone 13', 'iPhone 12', 'iPhone 11', 'iPhone SE'],
+            samsung: ['Galaxy S23', 'Galaxy S22', 'Galaxy A54', 'Galaxy Note 20', 'Galaxy S21'],
+            xiaomi: ['Redmi Note 12', 'Xiaomi 13', 'Redmi Note 11', 'Poco X5', 'Redmi K60'],
+            realme: ['Realme GT Neo 5', 'Realme 11 Pro', 'Realme C55', 'Realme Narzo', 'Realme 9 Pro'],
+            oneplus: ['OnePlus 11', 'OnePlus 10 Pro', 'OnePlus Nord 3', 'OnePlus Ace 2', 'OnePlus 9']
+        };
+
+        // Prices data in INR
+        const prices = {
+            display: { apple: 4500, samsung: 3200, xiaomi: 2100, realme: 1800, oneplus: 2800 },
+            battery: { apple: 2800, samsung: 1800, xiaomi: 900, realme: 800, oneplus: 1500 },
+            charging: { apple: 2200, samsung: 1500, xiaomi: 600, realme: 500, oneplus: 1200 },
+            water: { apple: 3500, samsung: 2800, xiaomi: 1800, realme: 1500, oneplus: 2500 },
+            software: { apple: 1800, samsung: 1500, xiaomi: 800, realme: 700, oneplus: 1200 }
+        };
+
+        // Update models when brand changes
+        brandSelect.addEventListener('change', function() {
+            const brand = this.value;
+            modelSelect.innerHTML = '<option value="">Choose Model</option>';
+            
+            if (modelsData[brand]) {
+                modelsData[brand].forEach(model => {
+                    const option = document.createElement('option');
+                    option.value = model.toLowerCase().replace(/\s+/g, '-');
+                    option.textContent = model;
+                    modelSelect.appendChild(option);
+                });
+            }
+            
+            updatePriceEstimate();
+        });
+
+        // Update price when selection changes
+        [brandSelect, modelSelect, issueSelect].forEach(element => {
+            element.addEventListener('change', updatePriceEstimate);
+        });
+
+        function updatePriceEstimate() {
+            const brand = brandSelect.value;
+            const issue = issueSelect.value;
+            
+            if (!brand || !issue) {
+                priceResult.textContent = 'Select options to see estimate';
+                return;
+            }
+            
+            const price = prices[issue][brand];
+            let priceText = '';
+            if (issue === 'display') {
+                priceText = `Display Repair: ₹${price} - ₹${price + 1000}`;
+            } else if (issue === 'battery') {
+                priceText = `Battery Replacement: ₹${price} - ₹${price + 500}`;
+            } else if (issue === 'charging') {
+                priceText = `Charging Port: ₹${price} - ₹${price + 300}`;
+            } else if (issue === 'water') {
+                priceText = `Water Damage: ₹${price} - ₹${price + 2000}`;
+            } else if (issue === 'software') {
+                priceText = `Software Service: ₹${price} - ₹${price + 800}`;
+            }
+            
+            priceResult.innerHTML = `<span class="text-primary font-bold">${priceText}</span>`;
+        }
+
+        // Form submission
+        document.getElementById('appointment-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Appointment booked successfully! We will contact you shortly.');
+            this.reset();
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+                
+                // Close mobile menu if open
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
